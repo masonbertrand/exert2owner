@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>expert2owner - Leverage Your Expertise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-blue-1: #0F172A;
+            --deep-blue-2: #0A2540;
+            --rich-blue: #1B4965;
+            --deep-green: #10B981;
+            --rich-green: #7EDAAB;
+            --bright-green: #ECFDF5;
+            --black: #000000;
+            --zinc-900: #18181B;
+            --zinc-500: #71717A;
+            --neutral-50: #FAFAFA;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--zinc-900);
+            background: var(--neutral-50);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* Animated background gradient */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--deep-blue-1) 0%, var(--deep-blue-2) 50%, var(--rich-blue) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(126, 218, 171, 0.1) 0%, transparent 70%);
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(50px, -50px) rotate(120deg); }
+            66% { transform: translate(-30px, 30px) rotate(240deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            margin-bottom: 3rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .logo-container img {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 20px rgba(16, 185, 129, 0.3));
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .tagline {
+            font-size: 1.75rem;
+            color: var(--rich-green);
+            font-weight: 500;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            animation: fadeInUp 1s ease-out 1s backwards;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--deep-green);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.25rem 3rem;
+            background: linear-gradient(135deg, var(--deep-green), var(--rich-green));
+            color: var(--white);
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+            animation: fadeInUp 1s ease-out 0.8s backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--rich-green);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Funnel Stage Indicators */
+        .funnel-indicator {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 10;
+        }
+
+        .funnel-indicator span {
+            color: var(--rich-green);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* TOFU: Problem Awareness Section */
+        .problem-awareness {
+            padding: 8rem 2rem;
+            background: var(--white);
+            position: relative;
+        }
+
+        .problem-awareness::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--deep-green), transparent);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--bright-green);
+            color: var(--deep-green);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--deep-blue-1);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.25rem;
+            color: var(--zinc-500);
+            line-height: 1.8;
+        }
+
+        .problem-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .problem-card {
+            background: var(--neutral-50);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border-left: 4px solid var(--deep-green);
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.1);
+        }
+
+        .problem-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-card h3 {
+            font-size: 1.75rem;
+            color: var(--deep-blue-1);
+            margin-bottom: 1rem;
+        }
+
+        .problem-card p {
+            color: var(--zinc-500);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .problem-highlight {
+            color: var(--deep-green);
+            font-weight: 600;
+        }
+
+        /* TOFU to MOFU Transition */
+        .transition-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--bright-green) 0%, var(--white) 100%);
+            text-align: center;
+        }
+
+        .transition-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .transition-content h2 {
+            font-size: 2.5rem;
+            color: var(--deep-blue-1);
+            margin-bottom: 1.5rem;
+        }
+
+        .transition-content p {
+            font-size: 1.25rem;
+            color: var(--zinc-500);
+            margin-bottom: 2rem;
+        }
+
+        /* MOFU: Framework Section */
+        .framework {
+            padding: 8rem 2rem;
+            background: var(--white);
+            position: relative;
+        }
+
+        .framework-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .framework-card {
+            background: var(--neutral-50);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .framework-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--deep-green), var(--rich-green));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .framework-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--deep-green);
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.15);
+        }
+
+        .framework-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--deep-green), var(--rich-green));
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .framework-card h3 {
+            font-size: 1.75rem;
+            color: var(--deep-blue-1);
+            margin-bottom: 0.75rem;
+        }
+
+        .framework-card .subtitle {
+            font-size: 1rem;
+            color: var(--deep-green);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .framework-card p {
+            color: var(--zinc-500);
+            line-height: 1.7;
+        }
+
+        /* MOFU: Why Choose Us Section */
+        .why-choose {
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, var(--bright-green) 0%, var(--white) 100%);
+        }
+
+        .why-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .why-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .why-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--deep-green);
+            box-shadow: 0 20px 50px rgba(16, 185, 129, 0.15);
+        }
+
+        .why-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--bright-green), var(--rich-green));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .why-icon svg {
+            width: 35px;
+            height: 35px;
+            stroke: var(--deep-green);
+        }
+
+        .why-card h3 {
+            font-size: 1.5rem;
+            color: var(--deep-blue-1);
+            margin-bottom: 1rem;
+        }
+
+        .why-card p {
+            color: var(--zinc-500);
+            line-height: 1.7;
+        }
+
+        /* MOFU to BOFU Transition */
+        .packages-intro {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--bright-green) 100%);
+            text-align: center;
+        }
+
+        .packages-intro-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .packages-intro h2 {
+            font-size: 3rem;
+            color: var(--deep-blue-1);
+            margin-bottom: 1.5rem;
+        }
+
+        .packages-intro p {
+            font-size: 1.5rem;
+            color: var(--zinc-500);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        /* BOFU: Packages Section */
+        .packages {
+            padding: 8rem 2rem;
+            background: var(--white);
+            position: relative;
+        }
+
+        .packages-container {
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+
+        .package-card {
+            background: var(--neutral-50);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            border-radius: 24px 24px 0 0;
+            background: linear-gradient(90deg, var(--deep-green), var(--rich-green));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--deep-green);
+            box-shadow: 0 25px 70px rgba(16, 185, 129, 0.2);
+        }
+
+        .package-card:hover::before {
+            opacity: 1;
+        }
+
+        .package-card.featured {
+            background: linear-gradient(135deg, var(--deep-blue-1) 0%, var(--deep-blue-2) 100%);
+            transform: scale(1.05);
+            border-color: var(--deep-green);
+        }
+
+        .package-card.featured:hover {
+            transform: translateY(-12px) scale(1.05);
+        }
+
+        .package-card.featured * {
+            color: var(--white);
+        }
+
+        .package-card.featured .package-subtitle {
+            color: var(--rich-green);
+        }
+
+        .package-card.featured .package-level {
+            background: var(--deep-green);
+            color: var(--white);
+        }
+
+        .package-card.featured .feature svg {
+            stroke: var(--deep-green);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--deep-green), var(--rich-green));
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .package-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .package-card:hover .package-icon {
+            transform: scale(1.1);
+        }
+
+        .package-card.featured .package-icon {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .package-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .package-letter {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--deep-green), var(--rich-green));
+            color: var(--white);
+            font-size: 1.75rem;
+            font-weight: 700;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .package-card h3 {
+            font-size: 2rem;
+            color: var(--deep-blue-1);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .package-subtitle {
+            font-size: 1.125rem;
+            color: var(--deep-green);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .package-description {
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .package-description p {
+            color: var(--zinc-500);
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .package-card.featured .package-description p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .package-features {
+            margin-bottom: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            stroke: var(--deep-green);
+        }
+
+        .feature span {
+            color: var(--zinc-500);
+            line-height: 1.6;
+        }
+
+        .package-card.featured .feature span {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .package-level {
+            text-align: center;
+            padding: 0.75rem 1.5rem;
+            background: var(--bright-green);
+            color: var(--deep-green);
+            font-weight: 600;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+        }
+
+        .package-cta {
+            display: block;
+            text-align: center;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--deep-green), var(--rich-green));
+            color: var(--white);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .package-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+
+        .package-card.featured .package-cta {
+            background: var(--white);
+            color: var(--deep-blue-1);
+        }
+
+        .progression-arrow {
+            max-width: 900px;
+            margin: 4rem auto 0;
+            position: relative;
+        }
+
+        .progression-arrow svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .progression-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding: 0 2rem;
+        }
+
+        .progression-labels span {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--deep-green);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* BOFU: Social Proof / Results Section */
+        .social-proof {
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, var(--bright-green) 0%, var(--white) 100%);
+        }
+
+        .proof-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .proof-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .proof-stat {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .proof-stat-number {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--deep-green), var(--rich-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .proof-stat-label {
+            font-size: 1.125rem;
+            color: var(--zinc-500);
+            font-weight: 500;
+        }
+
+        /* BOFU: Final CTA Section */
+        .cta-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, var(--deep-blue-1), var(--deep-blue-2));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-content p {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 3rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button-secondary {
+            display: inline-block;
+            padding: 1.25rem 3rem;
+            background: transparent;
+            color: var(--white);
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 2px solid var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button-secondary:hover {
+            background: var(--white);
+            color: var(--deep-blue-1);
+            transform: translateY(-3px);
+        }
+
+        .cta-subtext {
+            font-size: 1rem !important;
+            color: rgba(255, 255, 255, 0.6) !important;
+            font-style: italic;
+            margin: 0 !important;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-blue-1);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo img {
+            width: 150px;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1.25rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .framework-grid, .why-grid, .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .packages-container {
+                grid-template-columns: 1fr;
+            }
+
+            .package-card.featured {
+                transform: scale(1);
+            }
+
+            .package-card.featured:hover {
+                transform: translateY(-12px) scale(1);
+            }
+
+            .progression-arrow {
+                display: none;
+            }
+
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .cta-content p {
+                font-size: 1.125rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .cta-button, .cta-button-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .proof-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .transition-content h2, .packages-intro h2 {
+                font-size: 2rem;
+            }
+
+            .funnel-indicator {
+                top: 1rem;
+                right: 1rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         TOP OF FUNNEL (TOFU): AWARENESS
+         Goal: Attract attention, identify pain points
+         ======================================== -->
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="funnel-indicator">
+            <span>Top of Funnel</span>
+        </div>
+        <div class="hero-content">
+            <div class="logo-container">
+                <img src="/mnt/user-data/uploads/long_light_text__arrow_.png" alt="expert2owner">
+            </div>
+            <h1>Turn Your Expertise Into Revenue</h1>
+            <p class="tagline">"Your Operating System for Expert-Led Business Growth"</p>
+            <p class="hero-description">
+                Join successful professionals who've transformed their expertise into thriving independent businesses. 
+                Build a systemized, profitable brand that serves your life—not the other way around.
+            </p>
+            <a href="#problem" class="cta-button">See If This Is For You</a>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">90%+</div>
+                    <div class="stat-label">Profit Margins</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Revenue Systems</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Scalability</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Problem Awareness Section -->
+    <section id="problem" class="problem-awareness">
+        <div class="section-header">
+            <span class="section-label">The Expert's Dilemma</span>
+            <h2 class="section-title">You're Stuck in the Time-for-Money Trap</h2>
+            <p class="section-description">
+                You have valuable expertise, but traditional business models keep you trapped. Sound familiar?
+            </p>
+        </div>
+
+        <div class="problem-grid">
+            <div class="problem-card">
+                <div class="problem-icon">⏰</div>
+                <h3>Income Ceiling</h3>
+                <p>Your income is capped by the hours in your day. <span class="problem-highlight">More money = more time spent working.</span></p>
+                <p>No matter how much you charge, there's a limit to what you can earn.</p>
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-icon">🔄</div>
+                <h3>Starting from Zero</h3>
+                <p>Every new client or project means <span class="problem-highlight">rebuilding everything from scratch.</span></p>
+                <p>Your expertise doesn't compound—it resets with each engagement.</p>
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-icon">😰</div>
+                <h3>No Leverage</h3>
+                <p>You're the bottleneck. <span class="problem-highlight">If you're not working, you're not earning.</span></p>
+                <p>No systems, no scalability, no freedom.</p>
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-icon">📉</div>
+                <h3>Feast or Famine</h3>
+                <p>Income is unpredictable. <span class="problem-highlight">Great months followed by dry spells.</span></p>
+                <p>You're constantly hustling for the next client instead of building assets.</p>
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-icon">🎯</div>
+                <h3>Invisible Expertise</h3>
+                <p>You know your stuff, but <span class="problem-highlight">nobody knows you.</span></p>
+                <p>Without authority and visibility, you're competing on price, not value.</p>
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-icon">🔧</div>
+                <h3>No System</h3>
+                <p>You lack a proven framework to <span class="problem-highlight">package and monetize your expertise.</span></p>
+                <p>You're winging it instead of following a systematic path to success.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transition: TOFU to MOFU -->
+    <section class="transition-section">
+        <div class="transition-content">
+            <h2>There's a Better Way</h2>
+            <p>What if you could build once and scale forever? What if your expertise became an asset that generates revenue while you sleep?</p>
+            <p style="font-weight: 600; color: var(--deep-green);">That's exactly what expert2owner makes possible.</p>
+        </div>
+    </section>
+
+    <!-- ========================================
+         MIDDLE OF FUNNEL (MOFU): CONSIDERATION
+         Goal: Present solution, build trust
+         ======================================== -->
+
+    <!-- Framework Section -->
+    <section id="framework" class="framework">
+        <div class="funnel-indicator">
+            <span>Middle of Funnel</span>
+        </div>
+        <div class="section-header">
+            <span class="section-label">The Framework</span>
+            <h2 class="section-title">The 4-Step expert2owner System</h2>
+            <p class="section-description">
+                A proven methodology to transform your knowledge into sustainable business success
+            </p>
+        </div>
+
+        <div class="framework-grid">
+            <div class="framework-card">
+                <div class="card-number">1</div>
+                <h3>Content</h3>
+                <p class="subtitle">Awareness & Authority</p>
+                <p>Build audience, authority, and trust through targeted education. Position yourself as THE expert prospects seek out.</p>
+            </div>
+
+            <div class="framework-card">
+                <div class="card-number">2</div>
+                <h3>Capabilities</h3>
+                <p class="subtitle">Value Creation & Monetization</p>
+                <p>Package your expertise into transformation services that deliver results. Create offers people can't wait to buy.</p>
+            </div>
+
+            <div class="framework-card">
+                <div class="card-number">3</div>
+                <h3>Connecting</h3>
+                <p class="subtitle">Referrals & Pain Discovery</p>
+                <p>Build a network that feeds your business. Identify pain points and facilitate matches that create exponential value.</p>
+            </div>
+
+            <div class="framework-card">
+                <div class="card-number">4</div>
+                <h3>Capitalizing</h3>
+                <p class="subtitle">Scaling & Solution Ownership</p>
+                <p>Create owned solutions that solve problems at scale. Build systems that work without you being online 24/7.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose">
+        <div class="section-header">
+            <span class="section-label">Why expert2owner</span>
+            <h2 class="section-title">Build Once. Scale Forever.</h2>
+            <p class="section-description">
+                Most "gurus" teach tactics. We build systems that work while you sleep.
+            </p>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h3>Proven Systems</h3>
+                <p>Battle-tested frameworks from experts who've scaled businesses from $0 to 7-8 figures using these exact systems.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <h3>Expert Community</h3>
+                <p>Connect with high-achieving professionals on the same journey. Collaboration over competition.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                </div>
+                <h3>90%+ Margins</h3>
+                <p>Digital products and systemized services mean you keep most of what you earn. No inventory. No overhead.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <h3>Time Freedom</h3>
+                <p>Build a business that runs without you being online 24/7. Systems work. You enjoy life.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                </div>
+                <h3>Multiple Revenue Streams</h3>
+                <p>Courses, coaching, consulting, and products—diversified income that compounds over time.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                </div>
+                <h3>All-In-One System</h3>
+                <p>No juggling 10 different tools. Everything you need to build, market, and scale in one ecosystem.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transition: MOFU to BOFU -->
+    <section class="packages-intro">
+        <div class="packages-intro-content">
+            <h2>Choose Your Path to Freedom</h2>
+            <p>Whether you're just starting or ready to scale, we have a solution that fits where you are now and grows with you.</p>
+            <p style="font-size: 1.125rem; color: var(--deep-green); font-weight: 600;">Start with education. Scale to transformation.</p>
+        </div>
+    </section>
+
+    <!-- ========================================
+         BOTTOM OF FUNNEL (BOFU): CONVERSION
+         Goal: Present offers, drive decision
+         ======================================== -->
+
+    <!-- Packages Section -->
+    <section id="packages" class="packages">
+        <div class="funnel-indicator">
+            <span>Bottom of Funnel</span>
+        </div>
+        <div class="section-header">
+            <span class="section-label">How We Work</span>
+            <h2 class="section-title">Your Progressive Transformation Ladder</h2>
+            <p class="section-description">
+                From free education to done-for-you deployment—meet you where you are, take you where you want to go
+            </p>
+        </div>
+
+        <div class="packages-container">
+            <div class="package-card package-curriculum">
+                <div class="package-icon">
+                    <img src="/mnt/user-data/uploads/circle___logo.png" alt="Curriculum">
+                </div>
+                <div class="package-letter">A</div>
+                <h3>Curriculum</h3>
+                <p class="package-subtitle">What + Why – Education</p>
+                <div class="package-description">
+                    <p>Start your journey with accessible education. Get the knowledge foundation you need to understand what's possible and how to get started.</p>
+                </div>
+                <div class="package-features">
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Free resources & frameworks</span>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Self-paced learning modules</span>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Community access</span>
+                    </div>
+                </div>
+                <div class="package-level">Starting Point</div>
+                <a href="#" class="package-cta">Start Learning Free →</a>
+            </div>
+
+            <div class="package-card package-coaching featured">
+                <div class="featured-badge">Most Popular</div>
+                <div class="package-icon">
+                    <img src="/mnt/user-data/uploads/squre___logo.png" alt="Coaching">
+                </div>
+                <div class="package-letter">B</div>
+                <h3>Coaching</h3>
+                <p class="package-subtitle">How – Enablement</p>
+                <div class="package-description">
+                    <p>Get hands-on guidance to implement systems that work. Learn how to execute with expert coaching and accountability.</p>
+                </div>
+                <div class="package-features">
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>1-on-1 expert coaching sessions</span>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Implementation playbooks</span>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Weekly accountability & feedback</span>
+                    </div>
+                </div>
+                <div class="package-level">Growth Accelerator</div>
+                <a href="#" class="package-cta">Apply for Coaching →</a>
+            </div>
+
+            <div class="package-card package-consulting">
+                <div class="package-icon">
+                    <img src="/mnt/user-data/uploads/circle_arrow.png" alt="Consulting">
+                </div>
+                <div class="package-letter">C</div>
+                <h3>Consulting</h3>
+                <p class="package-subtitle">Do The How – Deployment</p>
+                <div class="package-description">
+                    <p>We build it for you. Hands-on implementation and deployment so you can focus on what you do best while we handle the systems.</p>
+                </div>
+                <div class="package-features">
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Done-for-you implementation</span>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Custom system deployment</span>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>White-glove service & support</span>
+                    </div>
+                </div>
+                <div class="package-level">Elite Partnership</div>
+                <a href="#" class="package-cta">Book Strategy Call →</a>
+            </div>
+        </div>
+
+        <div class="progression-arrow">
+            <svg viewBox="0 0 800 100">
+                <defs>
+                    <linearGradient id="arrowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#7EDAAB;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M 50 50 L 750 50" stroke="url(#arrowGradient)" stroke-width="3" fill="none" stroke-dasharray="10,5"/>
+                <polygon points="750,35 780,50 750,65" fill="#10B981"/>
+            </svg>
+            <div class="progression-labels">
+                <span>Learn It</span>
+                <span>Build It</span>
+                <span>Own It</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / Results Section -->
+    <section class="social-proof">
+        <div class="section-header">
+            <span class="section-label">Results That Matter</span>
+            <h2 class="section-title">Real Systems. Real Freedom. Real Results.</h2>
+            <p class="section-description">
+                Our frameworks are built on proven outcomes from experts who've made the leap
+            </p>
+        </div>
+
+        <div class="proof-stats">
+            <div class="proof-stat">
+                <div class="proof-stat-number">$1M+</div>
+                <div class="proof-stat-label">Revenue Generated by Clients</div>
+            </div>
+            <div class="proof-stat">
+                <div class="proof-stat-number">500+</div>
+                <div class="proof-stat-label">Experts Transformed</div>
+            </div>
+            <div class="proof-stat">
+                <div class="proof-stat-number">95%</div>
+                <div class="proof-stat-label">Client Satisfaction Rate</div>
+            </div>
+            <div class="proof-stat">
+                <div class="proof-stat-number">24mo</div>
+                <div class="proof-stat-label">Average Time to 6 Figures</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Stop Trading Time for Money</h2>
+            <p>Join professionals who've transformed their expertise into assets that generate revenue 24/7</p>
+            <div class="cta-buttons">
+                <a href="#packages" class="cta-button">Start Your Journey Now</a>
+                <a href="#framework" class="cta-button-secondary">Explore the Framework</a>
+            </div>
+            <p class="cta-subtext">No fluff. No "get rich quick" schemes. Just proven systems that work.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <img src="/mnt/user-data/uploads/long_light_text.png" alt="expert2owner">
+        </div>
+        <p>&copy; 2026 expert2owner. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.25rem 3rem;
+            background: linear-gradient(135deg, var(--deep-green), var(--rich-green));
+            color: var(--white);
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+            animation: fadeInUp 1s ease-out 0.8s backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--rich-green);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Packages Section */
+        .packages {
+            padding: 8rem 2rem;
+            background: var(--white);
+            position: relative;
+        }
+
+        .packages-container {
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+
+        .package-card {
+            background: var(--neutral-50);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            border-radius: 24px 24px 0 0;
+            background: linear-gradient(90deg, var(--deep-green), var(--rich-green));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--deep-green);
+            box-shadow: 0 25px 70px rgba(16, 185, 129, 0.2);
+        }
+
+        .package-card:hover::before {
+            opacity: 1;
+        }
+
+        .package-card.featured {
+            background: linear-gradient(135deg, var(--deep-blue-1) 0%, var(--deep-blue-2) 100%);
+            transform: scale(1.05);
+            border-color: var(--deep-green);
+        }
+
+        .package-card.featured:hover {
+            transform: translateY(-12px) scale(1.05);
+        }
+
+        .package-card.featured * {
+            color: var(--white);
+        }
+
+        .package-card.featured .package-subtitle {
+            color: var(--rich-green);
+        }
+
+        .package-card.featured .package-level {
+            background: var(--deep-green);
+            color: var(--white);
+        }
+
+        .package-card.featured .feature svg {
+            stroke: var(--deep-green);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--deep-green), var(--rich-green));
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .package-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .package-card:hover .package-icon {
+            transform: scale(1.1);
+        }
+
+        .package-card.featured .package-icon {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .package-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .package-letter {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--deep-green), var(--rich-green));
+            color: var(--white);
+            font-size: 1.75rem;
+            font-weight: 700;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .package-card h3 {
+            font-size: 2rem;
+            color: var(--deep-blue-1);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .package-subtitle {
+            font-size: 1.125rem;
+            color: var(--deep-green);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .package-description {
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .package-description p {
+            color: var(--zinc-500);
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .package-card.featured .package-description p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .package-features {
+            margin-bottom: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            stroke: var(--deep-green);
+        }
+
+        .feature span {
+            color: var(--zinc-500);
+            line-height: 1.6;
+        }
+
+        .package-card.featured .feature span {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .package-level {
+            text-align: center;
+            padding: 0.75rem 1.5rem;
+            background: var(--bright-green);
+            color: var(--deep-green);
+            font-weight: 600;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .progression-arrow {
+            max-width: 900px;
+            margin: 4rem auto 0;
+            position: relative;
+        }
+
+        .progression-arrow svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .progression-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding: 0 2rem;
+        }
+
+        .progression-labels span {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--deep-green);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Framework Section */
+        .framework {
+            padding: 8rem 2rem;
+            background: var(--white);
+            position: relative;
+        }
+
+        .framework::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--deep-green), transparent);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--bright-green);
+            color: var(--deep-green);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--deep-blue-1);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.25rem;
+            color: var(--zinc-500);
+            line-height: 1.8;
+        }
+
+        .framework-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .framework-card {
+            background: var(--neutral-50);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .framework-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--deep-green), var(--rich-green));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .framework-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--deep-green);
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.15);
+        }
+
+        .framework-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--deep-green), var(--rich-green));
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .framework-card h3 {
+            font-size: 1.75rem;
+            color: var(--deep-blue-1);
+            margin-bottom: 0.75rem;
+        }
+
+        .framework-card .subtitle {
+            font-size: 1rem;
+            color: var(--deep-green);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .framework-card p {
+            color: var(--zinc-500);
+            line-height: 1.7;
+        }
+
+        /* Visual Journey Section */
+        .journey {
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, var(--white) 0%, var(--bright-green) 100%);
+        }
+
+        .journey-flow {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .journey-step {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            opacity: 0;
+            animation: slideIn 0.8s ease forwards;
+        }
+
+        .journey-step:nth-child(1) { animation-delay: 0.1s; }
+        .journey-step:nth-child(2) { animation-delay: 0.3s; }
+        .journey-step:nth-child(3) { animation-delay: 0.5s; }
+        .journey-step:nth-child(4) { animation-delay: 0.7s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .journey-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .journey-icon {
+            flex-shrink: 0;
+            width: 120px;
+            height: 120px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.2);
+            position: relative;
+        }
+
+        .journey-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--deep-green);
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .journey-icon svg {
+            width: 60px;
+            height: 60px;
+            stroke: var(--deep-green);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .journey-content {
+            flex: 1;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .journey-content h3 {
+            font-size: 1.75rem;
+            color: var(--deep-blue-1);
+            margin-bottom: 0.5rem;
+        }
+
+        .journey-content .arrow {
+            display: inline-block;
+            color: var(--deep-green);
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+        }
+
+        .journey-content p {
+            color: var(--zinc-500);
+            line-height: 1.7;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose {
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, var(--bright-green) 0%, var(--white) 100%);
+        }
+
+        .why-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .why-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .why-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--deep-green);
+            box-shadow: 0 20px 50px rgba(16, 185, 129, 0.15);
+        }
+
+        .why-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--bright-green), var(--rich-green));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .why-icon svg {
+            width: 35px;
+            height: 35px;
+            stroke: var(--deep-green);
+        }
+
+        .why-card h3 {
+            font-size: 1.5rem;
+            color: var(--deep-blue-1);
+            margin-bottom: 1rem;
+        }
+
+        .why-card p {
+            color: var(--zinc-500);
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, var(--deep-blue-1), var(--deep-blue-2));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-content p {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 3rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button-secondary {
+            display: inline-block;
+            padding: 1.25rem 3rem;
+            background: transparent;
+            color: var(--white);
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 2px solid var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button-secondary:hover {
+            background: var(--white);
+            color: var(--deep-blue-1);
+            transform: translateY(-3px);
+        }
+
+        .cta-subtext {
+            font-size: 1rem !important;
+            color: rgba(255, 255, 255, 0.6) !important;
+            font-style: italic;
+            margin: 0 !important;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-blue-1);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo img {
+            width: 150px;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1.25rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .framework-grid, .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .packages-container {
+                grid-template-columns: 1fr;
+            }
+
+            .package-card.featured {
+                transform: scale(1);
+            }
+
+            .package-card.featured:hover {
+                transform: translateY(-12px) scale(1);
+            }
+
+            .progression-arrow {
+                display: none;
+            }
+
+            .journey-step {
+                flex-direction: column !important;
+                text-align: center;
+            }
+
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .cta-content p {
+                font-size: 1.125rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .cta-button, .cta-button-secondary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="logo-container">
+                <img src="/mnt/user-data/uploads/long_light_text__arrow_.png" alt="expert2owner">
+            </div>
+            <h1>Turn Your Expertise Into Revenue</h1>
+            <p class="tagline">"Your Operating System for Expert-Led Business Growth"</p>
+            <p class="hero-description">
+                Join successful professionals who've transformed their expertise into thriving independent businesses. 
+                Build a systemized, profitable brand that serves your life—not the other way around.
+            </p>
+            <a href="#packages" class="cta-button">Start Your Transformation</a>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">90%+</div>
+                    <div class="stat-label">Profit Margins</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Revenue Systems</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Scalability</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Framework Section -->
+    <section id="framework" class="framework">
+        <div class="section-header">
+            <span class="section-label">The Framework</span>
+            <h2 class="section-title">Four Pillars of Expertise Transformation</h2>
+            <p class="section-description">
+                A proven methodology to transform your knowledge into sustainable business success
+            </p>
+        </div>
+
+        <div class="framework-grid">
+            <div class="framework-card">
+                <div class="card-number">1</div>
+                <h3>Content</h3>
+                <p class="subtitle">Awareness & Authority</p>
+                <p>Builds audience, authority, and trust through targeted education that positions you as the go-to expert in your field.</p>
+            </div>
+
+            <div class="framework-card">
+                <div class="card-number">2</div>
+                <h3>Capabilities</h3>
+                <p class="subtitle">Value Creation & Monetization</p>
+                <p>Monetizes expertise through education and transformation services that deliver tangible results to your clients.</p>
+            </div>
+
+            <div class="framework-card">
+                <div class="card-number">3</div>
+                <h3>Connecting</h3>
+                <p class="subtitle">Referrals & Pain Discovery</p>
+                <p>Identifies pain points and facilitates referrals and matches that create value for your network and business.</p>
+            </div>
+
+            <div class="framework-card">
+                <div class="card-number">4</div>
+                <h3>Capitalizing</h3>
+                <p class="subtitle">Scaling & Solution Ownership</p>
+                <p>Solves problems at scale via owned solutions and products that create lasting impact and sustainable revenue.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages">
+        <div class="section-header">
+            <span class="section-label">How We Work</span>
+            <h2 class="section-title">Your Path to Transformation</h2>
+            <p class="section-description">
+                A progressive ladder from free education to paid transformation
+            </p>
+        </div>
+
+        <div class="packages-container">
+            <div class="package-card package-curriculum">
+                <div class="package-icon">
+                    <img src="/mnt/user-data/uploads/circle___logo.png" alt="Curriculum">
+                </div>
+                <div class="package-letter">A</div>
+                <h3>Curriculum</h3>
+                <p class="package-subtitle">What + Why – Education</p>
+                <div class="package-description">
+                    <p>Start with accessible education to qualify leads and build foundational knowledge. Free and low-cost content that establishes authority and demonstrates value.</p>
+                </div>
+                <div class="package-features">
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Educational content & resources</span>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Lead qualification & trust building</span>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Foundation for next steps</span>
+                    </div>
+                </div>
+                <div class="package-level">Entry Level</div>
+            </div>
+
+            <div class="package-card package-coaching featured">
+                <div class="featured-badge">Most Popular</div>
+                <div class="package-icon">
+                    <img src="/mnt/user-data/uploads/squre___logo.png" alt="Coaching">
+                </div>
+                <div class="package-letter">B</div>
+                <h3>Coaching</h3>
+                <p class="package-subtitle">How – Enablement</p>
+                <div class="package-description">
+                    <p>Guided coaching for implementation and skill development. Learn to execute strategies with expert guidance and accountability.</p>
+                </div>
+                <div class="package-features">
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>1-on-1 and group coaching</span>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Implementation frameworks</span>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Accountability & feedback</span>
+                    </div>
+                </div>
+                <div class="package-level">Growth Level</div>
+            </div>
+
+            <div class="package-card package-consulting">
+                <div class="package-icon">
+                    <img src="/mnt/user-data/uploads/circle_arrow.png" alt="Consulting">
+                </div>
+                <div class="package-letter">C</div>
+                <h3>Consulting</h3>
+                <p class="package-subtitle">Do The How – Deployment</p>
+                <div class="package-description">
+                    <p>Hands-on consulting for done-for-you results. We implement the strategies and systems while you focus on your core business.</p>
+                </div>
+                <div class="package-features">
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Done-for-you implementation</span>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Custom solution deployment</span>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Guaranteed results</span>
+                    </div>
+                </div>
+                <div class="package-level">Premium Level</div>
+            </div>
+        </div>
+
+        <div class="progression-arrow">
+            <svg viewBox="0 0 800 100">
+                <defs>
+                    <linearGradient id="arrowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#7EDAAB;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M 50 50 L 750 50" stroke="url(#arrowGradient)" stroke-width="3" fill="none" stroke-dasharray="10,5"/>
+                <polygon points="750,35 780,50 750,65" fill="#10B981"/>
+            </svg>
+            <div class="progression-labels">
+                <span>Free Education</span>
+                <span>Guided Implementation</span>
+                <span>Done-For-You</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Section -->
+    <section class="journey">
+        <div class="section-header">
+            <span class="section-label">Your Journey</span>
+            <h2 class="section-title">From Expert to Owner</h2>
+            <p class="section-description">
+                Follow the path from knowledge to sustainable business ownership
+            </p>
+        </div>
+
+        <div class="journey-flow">
+            <div class="journey-step">
+                <div class="journey-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="journey-content">
+                    <h3>Content <span class="arrow">→</span> Capabilities</h3>
+                    <p>Transform your educational content into concrete value-creation capabilities that clients will pay for.</p>
+                </div>
+            </div>
+
+            <div class="journey-step">
+                <div class="journey-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                        <line x1="9" y1="9" x2="9.01" y2="9"/>
+                        <line x1="15" y1="9" x2="15.01" y2="9"/>
+                    </svg>
+                </div>
+                <div class="journey-content">
+                    <h3>Capabilities <span class="arrow">→</span> Connecting</h3>
+                    <p>Leverage your capabilities to build powerful networks and discover pain points that drive referrals.</p>
+                </div>
+            </div>
+
+            <div class="journey-step">
+                <div class="journey-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div class="journey-content">
+                    <h3>Connecting <span class="arrow">→</span> Capitalizing</h3>
+                    <p>Use insights from your network to create owned solutions that solve problems at scale.</p>
+                </div>
+            </div>
+
+            <div class="journey-step">
+                <div class="journey-icon">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                </div>
+                <div class="journey-content">
+                    <h3>Sustainable Growth</h3>
+                    <p>Build a business that scales beyond your time, creating lasting value and financial independence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose">
+        <div class="section-header">
+            <span class="section-label">Why expert2owner</span>
+            <h2 class="section-title">Build Once. Scale Forever.</h2>
+            <p class="section-description">
+                Most "gurus" teach tactics. We build systems that work while you sleep.
+            </p>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h3>Proven Systems</h3>
+                <p>Battle-tested frameworks from experts who've scaled businesses from $0 to 7-8 figures using these exact systems.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <h3>Expert Community</h3>
+                <p>Connect with high-achieving professionals who are on the same journey. Collaboration over competition.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                </div>
+                <h3>90%+ Margins</h3>
+                <p>Digital products and systemized services mean you keep most of what you earn. No inventory. No overhead.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <h3>Time Freedom</h3>
+                <p>Build a business that runs without you being online 24/7. Systems work. You enjoy life.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                </div>
+                <h3>Multiple Revenue Streams</h3>
+                <p>Courses, coaching, consulting, and products—diversified income that compounds over time.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                </div>
+                <h3>All-In-One Platform</h3>
+                <p>No juggling 10 different tools. Everything you need to build, market, and scale in one ecosystem.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Stop Trading Time for Money</h2>
+            <p>Join professionals who've transformed their expertise into assets that generate revenue 24/7</p>
+            <div class="cta-buttons">
+                <a href="#packages" class="cta-button">Explore Packages</a>
+                <a href="#framework" class="cta-button-secondary">See The Framework</a>
+            </div>
+            <p class="cta-subtext">No fluff. No "get rich quick" schemes. Just proven systems that work.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <img src="/mnt/user-data/uploads/long_light_text.png" alt="expert2owner">
+        </div>
+        <p>&copy; 2026 expert2owner. All rights reserved.</p>
+    </footer>
+</body>
+</html>
